@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -67,6 +68,17 @@ test("index.html has accessible document landmarks", () => {
   assert.match(html, /role="status" aria-live="polite"/);
 });
 
+test("index.html uses unique IDs for landmarks and pages", () => {
+  const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.includes("main-content"));
+  assert.ok(ids.includes("how-to-title"));
+
+  for (let pageNumber = 1; pageNumber <= 8; pageNumber += 1) {
+    assert.ok(ids.includes(`page-${pageNumber}`));
+  }
+});
+
 test("every local link and asset resolves", () => {
   const references = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g), (match) => match[1]);
   assert.ok(references.length >= 10);
@@ -87,27 +99,48 @@ test("every local link and asset resolves", () => {
   }
 });
 
-test("print.css defines the letter-landscape sheet imposition", () => {
+test("print.css defines the CSS-only letter-landscape sheet imposition", () => {
   assert.match(html, /<link rel="stylesheet" href="print\.css">/);
   assert.match(printCss, /@page\s*\{/);
   assert.match(printCss, /size:\s*letter landscape;/);
   assert.match(printCss, /@media print\s*\{/);
-  assert.match(printCss, /\.print-sheet\s*\{/);
+  assert.match(printCss, /\.zine-stack\s*\{/);
+  assert.match(printCss, /grid-template-columns:\s*5\.5in 5\.5in;/);
+  assert.match(printCss, /grid-template-rows:\s*repeat\(4, 8\.5in\);/);
   assert.match(printCss, /width:\s*11in;/);
   assert.match(printCss, /height:\s*8\.5in;/);
   assert.match(printCss, /break-after:\s*page;/);
   assert.match(printCss, /page-break-after:\s*always;/);
-  assert.match(printCss, /html\.js #print-sheets/);
+  assert.doesNotMatch(printCss, /#print-sheets/);
+  assert.doesNotMatch(printCss, /html\.js/);
+
+  const placements = [
+    ["8", "1 / 1"],
+    ["1", "1 / 2"],
+    ["2", "2 / 1"],
+    ["7", "2 / 2"],
+    ["6", "3 / 1"],
+    ["3", "3 / 2"],
+    ["4", "4 / 1"],
+    ["5", "4 / 2"]
+  ];
+
+  for (const [page, area] of placements) {
+    const escapedArea = area.replace("/", "\\/");
+    assert.match(
+      printCss,
+      new RegExp(`#page-${page}\\s*\\{\\s*grid-area:\\s*${escapedArea};\\s*\\}`),
+      `Missing print placement for page ${page}`
+    );
+  }
 });
 
-test("zine.js contains the correct imposition order and print hook", () => {
-  assert.match(js, /\[8,\s*1\]/);
-  assert.match(js, /\[2,\s*7\]/);
-  assert.match(js, /\[6,\s*3\]/);
-  assert.match(js, /\[4,\s*5\]/);
-  assert.match(js, /beforeprint/);
-  assert.match(js, /contenteditable/);
+test("zine.js keeps editing conveniences and a print trigger", () => {
   assert.match(js, /localStorage/);
+  assert.match(js, /contenteditable/);
+  assert.match(js, /window\.print\(\)/);
+  assert.doesNotMatch(js, /#print-sheets/);
+  assert.doesNotThrow(() => new vm.Script(js));
 });
 
 test("license uses the exact Asdale Dynamics copyright line", () => {
@@ -133,7 +166,7 @@ test("package.json exposes the offline test command", () => {
 });
 
 test("shipped files contain no draft markers or external CDN assets", () => {
-  const files = ["index.html", "styles.css", "print.css", "zine.js", "README.md", "idea.md"];
+  const files = ["index.html", "styles.css", "print.css", "zine.js", "README.md", "idea.md", "STATUS.md", "favicon.svg"];
   const markers = ["TO" + "DO", "FIX" + "ME", "lorem" + " ipsum", "place" + "holder", "coming" + " soon"];
 
   for (const file of files) {
@@ -146,4 +179,5 @@ test("shipped files contain no draft markers or external CDN assets", () => {
   assert.doesNotMatch(html, /(?:href|src)="https?:\/\//);
   assert.doesNotMatch(css, /url\(\s*["']?https?:\/\//);
   assert.doesNotMatch(printCss, /url\(\s*["']?https?:\/\//);
+  assert.doesNotMatch(js, /https?:\/\//);
 });

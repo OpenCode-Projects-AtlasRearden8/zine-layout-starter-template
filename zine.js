@@ -1,23 +1,14 @@
 (() => {
   "use strict";
 
-  document.documentElement.classList.add("js");
-
   const STORAGE_KEY = "fold-and-staple-draft-v1";
-  const imposition = [
-    [8, 1],
-    [2, 7],
-    [6, 3],
-    [4, 5]
-  ];
 
   const pageBodies = Array.from(document.querySelectorAll(".zine-page .page-body"));
-  const printSheets = document.getElementById("print-sheets");
   const printButton = document.getElementById("print-button");
   const resetButton = document.getElementById("reset-button");
   const status = document.getElementById("save-status");
 
-  if (!pageBodies.length || !printSheets || !printButton || !resetButton || !status) {
+  if (!pageBodies.length || !printButton || !resetButton || !status) {
     return;
   }
 
@@ -40,7 +31,12 @@
         const name = attribute.name.toLowerCase();
         const value = attribute.value.trim();
 
-        if (name.startsWith("on") || name === "srcdoc" || name === "style") {
+        if (
+          name.startsWith("on") ||
+          name === "srcdoc" ||
+          name === "style" ||
+          name === "contenteditable"
+        ) {
           node.removeAttribute(attribute.name);
         }
 
@@ -134,57 +130,14 @@
 
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Storage can be unavailable in hardened browser modes.
-    }
+    } catch {}
 
     setStatus("Sample text restored. Draft cleared from this browser.");
   });
 
-  function buildPrintSheets() {
-    const pages = new Map();
-    document.querySelectorAll("#main-content .zine-page").forEach((page) => {
-      pages.set(page.dataset.page, page);
-    });
-
-    const fragment = document.createDocumentFragment();
-
-    imposition.forEach((pair, index) => {
-      const sheet = document.createElement("section");
-      sheet.className = "print-sheet";
-      const side = index % 2 === 0 ? "outside" : "inside";
-      sheet.setAttribute("aria-label", `Sheet ${Math.floor(index / 2) + 1}, ${side}`);
-
-      pair.forEach((number) => {
-        const source = pages.get(String(number));
-        if (!source) {
-          return;
-        }
-
-        const clone = source.cloneNode(true);
-        clone.removeAttribute("id");
-        clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-        clone.querySelectorAll("[contenteditable]").forEach((node) => {
-          node.removeAttribute("contenteditable");
-        });
-        clone.querySelectorAll("a").forEach((link) => link.removeAttribute("href"));
-        clone.classList.add("print-page");
-        sheet.appendChild(clone);
-      });
-
-      fragment.appendChild(sheet);
-    });
-
-    printSheets.replaceChildren(fragment);
-  }
-
   printButton.addEventListener("click", () => {
-    buildPrintSheets();
     window.print();
   });
 
-  window.addEventListener("beforeprint", buildPrintSheets);
-
   loadDraft();
-  buildPrintSheets();
 })();

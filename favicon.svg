@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Fold &amp; Staple</title>
+  <rect width="64" height="64" rx="12" fill="#14231d"/>
+  <rect x="12" y="14" width="40" height="36" rx="2" fill="#fffdf7"/>
+  <path d="M32 14v36" stroke="#0b6b53" stroke-width="3"/>
+  <path d="M18 24h9M18 30h9M37 24h9M37 30h9" stroke="#0b6b53" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 38h9M37 38h9" stroke="#a0522d" stroke-width="2" stroke-linecap="round"/>
+</svg>

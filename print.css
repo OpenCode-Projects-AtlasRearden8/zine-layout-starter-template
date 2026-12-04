@@ -23,65 +23,24 @@
     display: none !important;
   }
 
-  #print-sheets {
-    display: none;
-  }
-
-  html.js #main-content {
-    display: none !important;
-  }
-
-  html.js #print-sheets {
+  #main-content {
     display: block;
-  }
-
-  html:not(.js) #main-content {
-    display: block;
-    width: auto;
+    width: 11in;
     margin: 0;
     padding: 0;
   }
 
-  html:not(.js) #print-sheets {
-    display: none !important;
-  }
-
-  html:not(.js) #main-content .zine-page {
-    width: 5.5in;
-    height: 8.5in;
-    min-height: 8.5in;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    break-after: page;
-    page-break-after: always;
-  }
-
-  html:not(.js) #main-content .zine-page:last-child {
-    break-after: auto;
-    page-break-after: auto;
-  }
-
-  .print-sheet {
-    display: flex;
+  .zine-stack {
+    display: grid;
+    grid-template-columns: 5.5in 5.5in;
+    grid-template-rows: repeat(4, 8.5in);
+    gap: 0;
     width: 11in;
-    height: 8.5in;
-    overflow: hidden;
-    break-after: page;
-    page-break-after: always;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    margin: 0;
+    padding: 0;
   }
 
-  .print-sheet:last-child {
-    break-after: auto;
-    page-break-after: auto;
-  }
-
-  .print-page,
   .zine-page {
-    flex: 0 0 5.5in;
     width: 5.5in;
     height: 8.5in;
     min-height: 8.5in;
@@ -91,6 +50,48 @@
     background: #ffffff;
     box-shadow: none;
     overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #page-8 {
+    grid-area: 1 / 1;
+  }
+
+  #page-1 {
+    grid-area: 1 / 2;
+  }
+
+  #page-2 {
+    grid-area: 2 / 1;
+  }
+
+  #page-7 {
+    grid-area: 2 / 2;
+  }
+
+  #page-6 {
+    grid-area: 3 / 1;
+  }
+
+  #page-3 {
+    grid-area: 3 / 2;
+  }
+
+  #page-4 {
+    grid-area: 4 / 1;
+  }
+
+  #page-5 {
+    grid-area: 4 / 2;
+  }
+
+  #page-1,
+  #page-7,
+  #page-3,
+  #page-5 {
+    break-after: page;
+    page-break-after: always;
   }
 
   .page-body {

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A local-first, printable eight-page fold-and-staple zine template with accessible markup, print CSS, and a sample issue.">
   <title>Fold &amp; Staple — Eight-Page Zine Template</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="print.css">
   <script src="zine.js" defer></script>
@@ -22,6 +23,9 @@
         <button id="reset-button" class="button button-secondary" type="button">Restore sample text</button>
         <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
       </div>
+      <noscript>
+        <p class="noscript-note"><strong>JavaScript is off.</strong> In-browser editing and the Print button are unavailable, but your browser's Print command still produces the four-sheet layout because the imposition lives in CSS.</p>
+      </noscript>
     </div>
   </header>
 
@@ -43,9 +47,10 @@
       <h2 id="how-to-title">How this template works</h2>
       <ol>
         <li><strong>Edit.</strong> Click any page text. Your changes save in this browser as you type.</li>
-        <li><strong>Print.</strong> Choose “Print the zine.” Use letter paper, landscape orientation, 100% scale, and two-sided printing with flip on short edge.</li>
+        <li><strong>Print.</strong> Choose “Print the zine.” Use letter paper, landscape orientation, 100% scale, two-sided printing with flip on short edge, and no browser headers or footers.</li>
         <li><strong>Fold.</strong> Crease both sheets, nest them, staple twice on the fold, then trim the outside edges.</li>
       </ol>
+      <p>The four-sheet print layout is handled by <code>print.css</code>, so it works even when JavaScript is off. The script only adds draft saving and the Print button.</p>
       <p>For permanent changes, edit <code>index.html</code>. The sample issue below is real content you can replace or keep as a guide.</p>
     </aside>
 
@@ -125,8 +130,8 @@
       <article class="zine-page" id="page-6" data-page="6" aria-label="Page 6 of 8: Print it right">
         <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 6">
           <h2>Print it right</h2>
-          <p>Open <code>index.html</code> in a modern browser. Choose <strong>Print the zine</strong>. In the print dialog, select letter paper, landscape orientation, and 100% scale. Turn on two-sided printing and choose flip on short edge.</p>
-          <p>The template builds four landscape sheet sides. Sheet 1 outside holds pages 8 and 1. Sheet 1 inside holds pages 2 and 7. Sheet 2 outside holds pages 6 and 3. Sheet 2 inside holds pages 4 and 5.</p>
+          <p>Open <code>index.html</code> in a modern browser. Choose <strong>Print the zine</strong>. In the print dialog, select letter paper, landscape orientation, and 100% scale. Turn on two-sided printing, choose flip on short edge, and turn off browser headers and footers.</p>
+          <p>The print stylesheet places the pages on four landscape sheet sides. Sheet 1 outside holds pages 8 and 1. Sheet 1 inside holds pages 2 and 7. Sheet 2 outside holds pages 6 and 3. Sheet 2 inside holds pages 4 and 5.</p>
           <p>Print one test copy before running the whole class set. Hold the sheets up to a window to check that the text lines up. If your printer reverses the back side, adjust the duplex setting rather than the file.</p>
           <p class="page-meta">Page 6 of 8</p>
         </div>
@@ -161,8 +166,6 @@
       </article>
     </div>
   </main>
-
-  <div id="print-sheets" aria-hidden="true"></div>
 
   <footer class="site-footer">
     <p>Built by <strong>Asdale Dynamics, LLC</strong> for zine makers, teachers, and small publishers.</p>
