@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-first, printable eight-page fold-and-staple zine template with accessible markup, print CSS, and a sample issue.">
+  <title>Fold &amp; Staple — Eight-Page Zine Template</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css">
+  <script src="zine.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the zine</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="kicker">Asdale Dynamics, LLC · Static zine starter</p>
+      <h1>Fold &amp; Staple</h1>
+      <p class="tagline">An eight-page zine template that prints on four letter-landscape sides, folds in half, and staples on the spine.</p>
+      <div class="toolbar">
+        <button id="print-button" class="button button-primary" type="button">Print the zine</button>
+        <button id="reset-button" class="button button-secondary" type="button">Restore sample text</button>
+        <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <nav class="page-nav" aria-label="Sample issue pages">
+      <ol>
+        <li><a href="#page-1">1. Cover</a></li>
+        <li><a href="#page-2">2. Why eight pages</a></li>
+        <li><a href="#page-3">3. What you need</a></li>
+        <li><a href="#page-4">4. Write the issue</a></li>
+        <li><a href="#page-5">5. Set the type</a></li>
+        <li><a href="#page-6">6. Print it right</a></li>
+        <li><a href="#page-7">7. Fold, staple, trim</a></li>
+        <li><a href="#page-8">8. Share it</a></li>
+      </ol>
+    </nav>
+
+    <aside class="how-to" aria-labelledby="how-to-title">
+      <h2 id="how-to-title">How this template works</h2>
+      <ol>
+        <li><strong>Edit.</strong> Click any page text. Your changes save in this browser as you type.</li>
+        <li><strong>Print.</strong> Choose “Print the zine.” Use letter paper, landscape orientation, 100% scale, and two-sided printing with flip on short edge.</li>
+        <li><strong>Fold.</strong> Crease both sheets, nest them, staple twice on the fold, then trim the outside edges.</li>
+      </ol>
+      <p>For permanent changes, edit <code>index.html</code>. The sample issue below is real content you can replace or keep as a guide.</p>
+    </aside>
+
+    <div class="zine-stack">
+      <article class="zine-page" id="page-1" data-page="1" aria-label="Page 1 of 8: Cover">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 1">
+          <p class="eyebrow">A sample issue</p>
+          <h2 class="cover-title">Make a Zine in an Afternoon</h2>
+          <p class="cover-subtitle">Eight pages. Two sheets. One stapler.</p>
+          <p class="cover-note">A tiny field guide for teachers, librarians, and anyone with a story to share.</p>
+          <p class="cover-credit">Asdale Dynamics, LLC</p>
+          <p class="page-meta">Page 1 of 8 · Cover</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-2" data-page="2" aria-label="Page 2 of 8: Why eight pages">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 2">
+          <h2>Why eight pages?</h2>
+          <p class="lede">Eight pages is the smallest saddle-stitched zine that still feels like a finished object. Fold two sheets of letter paper in half, nest them, and staple the spine. You get a cover, six interior pages, and a back cover.</p>
+          <p>The math matters. When the sheets are nested, page 1 sits on the outside with page 8. Page 2 faces page 7. Page 6 faces page 3. Page 4 faces page 5. This template handles that imposition for you, so you can write in reading order and let the print styles do the puzzle.</p>
+          <aside class="callout">
+            <p><strong>Rule of thumb:</strong> an eight-page zine is four printed sides, two sheets, one fold, and two staples.</p>
+          </aside>
+          <p class="page-meta">Page 2 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-3" data-page="3" aria-label="Page 3 of 8: What you need">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 3">
+          <h2>What you need</h2>
+          <ul class="checklist">
+            <li>A computer with a modern browser</li>
+            <li>Letter paper, plain or lightly textured</li>
+            <li>A printer that can print on both sides</li>
+            <li>A long-arm stapler, or a regular stapler opened flat</li>
+            <li>A bone folder, a spoon, or a clean thumbnail for creasing</li>
+            <li>Scissors or a paper trimmer for the final edge</li>
+          </ul>
+          <p>A long-arm stapler reaches the spine easily. A regular stapler works if you open it, place the booklet face down on a magazine, and staple through the fold from the outside. A bone folder or the back of a spoon makes a sharper crease than a quick hand fold.</p>
+          <aside class="callout">
+            <p><strong>No fancy software.</strong> The template is plain HTML, CSS, and one small script. There is no build step and nothing loads from a CDN.</p>
+          </aside>
+          <p class="page-meta">Page 3 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-4" data-page="4" aria-label="Page 4 of 8: Write the issue">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 4">
+          <h2>Write the issue</h2>
+          <p>Start with one clear idea. A class zine might collect six poems and two illustrations. A neighborhood zine might document a block party. A family zine might ask everyone the same question and print the answers side by side.</p>
+          <h3>A simple flat plan</h3>
+          <ol>
+            <li>Page 1: cover, title, and a short promise</li>
+            <li>Page 2: why this issue exists</li>
+            <li>Pages 3–6: the main pieces, one idea per page</li>
+            <li>Page 7: a closing note or credits</li>
+            <li>Page 8: back cover with contact details</li>
+          </ol>
+          <p>Keep each page to roughly 150–250 words at this size. If a piece runs long, split it across two pages and let the fold do the pacing. Leave room for a reader to breathe.</p>
+          <p class="page-meta">Page 4 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-5" data-page="5" aria-label="Page 5 of 8: Set the type">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 5">
+          <h2>Set the type</h2>
+          <p>The template uses a readable serif for body text and a sturdy sans for labels. Leave at least a 0.35-inch margin inside each panel. Use one heading style, one body style, and one accent style; restraint makes a small zine look intentional.</p>
+          <p>Headings should tell a reader where they are. Body text should sit in short paragraphs. Lists are good for materials, steps, and credits. If you add a link, write link text that makes sense on its own.</p>
+          <aside class="callout">
+            <p><strong>Accessibility:</strong> keep contrast high, use real headings, and do not rely on color alone to carry meaning.</p>
+          </aside>
+          <p>When you replace this sample, keep the page order intact. The print layout expects exactly eight sections labelled 1 through 8.</p>
+          <p class="page-meta">Page 5 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-6" data-page="6" aria-label="Page 6 of 8: Print it right">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 6">
+          <h2>Print it right</h2>
+          <p>Open <code>index.html</code> in a modern browser. Choose <strong>Print the zine</strong>. In the print dialog, select letter paper, landscape orientation, and 100% scale. Turn on two-sided printing and choose flip on short edge.</p>
+          <p>The template builds four landscape sheet sides. Sheet 1 outside holds pages 8 and 1. Sheet 1 inside holds pages 2 and 7. Sheet 2 outside holds pages 6 and 3. Sheet 2 inside holds pages 4 and 5.</p>
+          <p>Print one test copy before running the whole class set. Hold the sheets up to a window to check that the text lines up. If your printer reverses the back side, adjust the duplex setting rather than the file.</p>
+          <p class="page-meta">Page 6 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-7" data-page="7" aria-label="Page 7 of 8: Fold, staple, trim">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 7">
+          <h2>Fold, staple, trim</h2>
+          <ol class="steps">
+            <li>Crease each sheet separately along the center line.</li>
+            <li>Nest the inner sheet inside the outer sheet and align the folds.</li>
+            <li>Staple twice on the fold, about an inch from the top and bottom edges.</li>
+            <li>Fold the booklet closed and press it under a heavy book for a minute.</li>
+            <li>Trim 1/8 inch from the top, bottom, and outside edge with a sharp blade and a metal ruler.</li>
+          </ol>
+          <p>Trim after stapling so every page is cut together. A clean edge hides small alignment differences and makes the zine feel deliberate.</p>
+          <aside class="callout">
+            <p><strong>Staple through the fold, not beside it.</strong> Two staples hold better than one.</p>
+          </aside>
+          <p class="page-meta">Page 7 of 8</p>
+        </div>
+      </article>
+
+      <article class="zine-page" id="page-8" data-page="8" aria-label="Page 8 of 8: Share it">
+        <div class="page-body" contenteditable="true" spellcheck="true" aria-label="Editable content for page 8">
+          <h2>Share it</h2>
+          <p>Give copies away. Leave one in the staff room. Mail one to a friend. Scan the cover for a digital archive, or photograph the open spread and post it with the story of how it was made.</p>
+          <p>This sample issue is part of the Fold &amp; Staple starter template from Asdale Dynamics, LLC. Replace this text with your own issue, keep the credit, and make something worth folding.</p>
+          <p><strong>License:</strong> MIT. Template and sample text by Asdale Dynamics, LLC.</p>
+          <p class="page-meta">Page 8 of 8 · Back cover</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div id="print-sheets" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> for zine makers, teachers, and small publishers.</p>
+    <p><a href="LICENSE">MIT License</a> · <a href="README.md">README</a></p>
+  </footer>
+</body>
+</html>

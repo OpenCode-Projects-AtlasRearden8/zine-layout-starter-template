@@ -1,0 +1,14 @@
+{
+  "name": "fold-and-staple-zine-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first static HTML/CSS template for printing an eight-page fold-and-staple zine.",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
